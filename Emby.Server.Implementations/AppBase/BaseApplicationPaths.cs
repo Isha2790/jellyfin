@@ -101,9 +101,14 @@ namespace Emby.Server.Implementations.AppBase
         }
 
         private IEnumerable<string> GetMarkers(string path, bool recursive = false)
-        {
-            return Directory.EnumerateFiles(path, ".jellyfin-*", recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly);
-        }
+{
+    if (!Directory.Exists(path)) 
+    {
+        return Enumerable.Empty<string>();
+    }
+
+    return Directory.EnumerateFiles(path, ".jellyfin-*", recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly);
+}
 
         private void CheckOrCreateMarker(string path, string markerName, bool recursive = false)
         {
