@@ -69,4 +69,6 @@ public class ActivityLogQuery : PaginatedQuery
     /// Gets or sets the result ordering.
     /// </summary>
     public IReadOnlyCollection<(ActivityLogSortBy, SortOrder)>? OrderBy { get; set; }
+
+    public bool IsValidDateRange => !MinDate.HasValue || !MaxDate.HasValue || MinDate <= MaxDate;
 }
