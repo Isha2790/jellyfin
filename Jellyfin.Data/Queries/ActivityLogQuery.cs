@@ -50,12 +50,16 @@ public class ActivityLogQuery : PaginatedQuery
     /// Gets or sets the item filter.
     /// </summary>
     public Guid? ItemId { get; set; }
-
+    
+    private string? _username;
     /// <summary>
     /// Gets or sets the username filter.
     /// </summary>
-    public string? Username { get; set; }
-
+    public string? Username
+    {
+        get => _username;
+        set => _username = value?.Trim();
+    }
     /// <summary>
     /// Gets or sets the log level filter.
     /// </summary>
